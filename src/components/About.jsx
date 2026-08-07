@@ -55,9 +55,9 @@ const journey = [
     icon: PiRocketLaunchBold,
   },
   {
-    year: '2025 / dezembro - Atual',
+    year: '2025 / dezembro - 2026 / abril',
     title: 'Front-End Developer',
-    description: 'Início na davinTI Soluções em Tecnologia',
+    description: 'davinTI Soluções em Tecnologia',
     icon: PiTargetBold,
   },
   {
@@ -158,17 +158,19 @@ export default function About({ about, snapshot, reduceMotion = false }) {
                 )}
               </div>
 
-              <div className="about-links">
-                <a
-                  href={snapshot?.profile?.htmlUrl || 'https://github.com/devkassio'}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn--primary"
-                >
-                  <SiGithub aria-hidden="true" />
-                  {t('Ver GitHub')}
-                </a>
-              </div>
+              {snapshot?.profile?.htmlUrl ? (
+                <div className="about-links">
+                  <a
+                    href={snapshot.profile.htmlUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn--primary"
+                  >
+                    <SiGithub aria-hidden="true" />
+                    {t('Ver GitHub')}
+                  </a>
+                </div>
+              ) : null}
             </div>
           </div>
         </div>

@@ -169,20 +169,22 @@ export default function Contact({ contact }) {
                 </div>
               </a>
 
-              <a
-                href={contact.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="contact-card"
-              >
-                <div className="contact-card-icon contact-card-icon--github">
-                  <SiGithub aria-hidden="true" />
-                </div>
-                <div className="contact-card-content">
-                  <span className="contact-card-label">{t('GitHub')}</span>
-                  <span className="contact-card-value">{t('Ver perfil')}</span>
-                </div>
-              </a>
+              {contact.github ? (
+                <a
+                  href={contact.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="contact-card"
+                >
+                  <div className="contact-card-icon contact-card-icon--github">
+                    <SiGithub aria-hidden="true" />
+                  </div>
+                  <div className="contact-card-content">
+                    <span className="contact-card-label">{t('GitHub')}</span>
+                    <span className="contact-card-value">{t('Ver perfil')}</span>
+                  </div>
+                </a>
+              ) : null}
             </div>
           </div>
 

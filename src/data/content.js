@@ -10,32 +10,22 @@ export const content = {
     { id: 'live', label: 'Live' },
     { id: 'contato', label: 'Contato' },
   ],
+  // Fonte única do GitHub em todo o site.
+  //
+  // A conta antiga (devkassio) foi banida em 2026 e os repositórios se perderam.
+  // Esta é a conta que sobrou. Tudo aqui vem da API do GitHub em tempo real —
+  // não voltar a chumbar números fixos, foi o que deixou o site anunciando
+  // "58 repos" de uma conta que não existe mais.
+  //
+  // A superfície visual liga sozinha quando houver repositório público: enquanto
+  // a conta estiver vazia, o bloco de estatísticas e o card de atividade ficam
+  // escondidos em vez de exibir uma fileira de zeros.
   github: {
-    username: 'devkassio',
-    profile: {
-      login: 'devkassio',
-      name: 'Kássio Barros',
-      bio: 'Front-End Developer | JavaScript, TypeScript & Node.js',
-      location: 'Ribeirão Preto, SP',
-      company: 'davinTI — Ribeirão Preto, SP',
-      blog: 'https://kassiobarros.com',
-      htmlUrl: 'https://github.com/devkassio',
-      publicRepos: 58,
-      followers: 9,
-      following: 10,
-      createdAt: '2025-04-08T00:07:14Z',
-      createdYear: 2025,
-      updatedAt: '2026-01-19T11:57:41Z',
-      avatarUrl: 'https://avatars.githubusercontent.com/u/206631333?v=4',
-    },
-    totalStars: 8,
-    projectCount: 58,
-    languages: [
-      { name: 'JavaScript', count: 15 },
-      { name: 'TypeScript', count: 4 },
-      { name: 'React', count: 8 },
-      { name: 'Node.js', count: 6 },
-    ],
+    username: 'kassiobarrosdev',
+    profile: null,
+    totalStars: null,
+    projectCount: null,
+    languages: [],
   },
   hero: {
     eyebrow: 'Full Stack Developer · High Performance',
@@ -50,12 +40,8 @@ export const content = {
     image: asset('devkassiorp.jpeg'),
     imageAlt: 'Kássio Barros em retrato profissional',
   },
-  stats: [
-    { key: 'publicRepos', value: '58', label: 'Repos públicos' },
-    { key: 'createdYear', value: '2025', label: 'GitHub desde' },
-    { key: 'topLanguages', value: 'JavaScript / TypeScript / React', label: 'Stack principal' },
-    { key: 'location', value: 'Ribeirão Preto, SP', label: 'Base' },
-  ],
+  // `stats` foi removido: não era consumido por nenhum componente e ainda
+  // anunciava "58 repos públicos" e "GitHub desde 2025" de uma conta banida.
   about: {
     title: 'Sobre mim',
     description:
@@ -63,7 +49,7 @@ export const content = {
     paragraphs: [
       'Construí minha base em HTML, CSS e JavaScript no DevClub, onde descobri o poder de transformar lógica, design e intenção em aplicações reais, desenvolvendo mentalidade de alta performance e estudo contínuo.',
       'Venho ampliando minhas competências no ecossistema moderno: React, TypeScript, Next.js, Node.js, Express, MongoDB e padrões de arquitetura que tornam o código limpo, organizado e escalável.',
-      'Atualmente, atuo como Front-End Developer na davinTI Soluções em Tecnologia, imerso em um ambiente corporativo de alto nível que acelera minha curva de aprendizado com tecnologias enterprise.',
+      'Atuei como Front-End Developer na davinTI Soluções em Tecnologia, em ambiente corporativo de alto nível, construindo interfaces sobre o framework proprietário Vitruvio e convivendo de perto com uma stack enterprise. Hoje sigo desenvolvendo como freelancer.',
     ],
     bullets: [
       'JavaScript Avançado: Closures, Promises, Async/Await, Event Loop, Design Patterns',
@@ -104,25 +90,26 @@ export const content = {
       company: 'davinTI Soluções em Tecnologia',
       role: 'Front-End Developer',
       type: 'Full-time',
-      period: 'Atual',
+      period: 'Dez 2025 - Abr 2026',
       startDate: '2025',
+      endDate: '2026',
       location: 'Ribeirão Preto, SP',
       website: 'https://davinti.com.br',
       summary:
-        'Atuação no desenvolvimento e manutenção de sistemas enterprise complexos em ambiente corporativo de alto nível, trabalhando com tecnologias de grande porte e frameworks proprietários.',
+        'Desenvolvimento front-end de sistemas corporativos construídos sobre o framework proprietário Vitruvio, conectando as regras de negócio do cliente às interfaces usadas no dia a dia.',
       highlights: [
-        'Desenvolvimento e manutenção de sistemas enterprise com Java e SQL',
-        'Trabalho com bancos Oracle e PostgreSQL em aplicações de grande escala',
-        'Implementação de rotinas e processos BPM/BPMN',
-        'Desenvolvimento com framework proprietário Vitruvio',
-        'Criação de queries complexas em PL/SQL para regras de negócio',
+        'Desenvolvimento e atualização de rotinas front-end e integração com serviços back-end',
+        'Interfaces responsivas seguindo padrões de UI/UX e diretrizes técnicas internas',
+        'Análise, testes funcionais e correção de bugs para garantir estabilidade',
+        'Documentação detalhada das entregas para sustentação e evolução futura',
         'Colaboração em equipe ágil com foco em entregas contínuas',
+        'Trilha técnica interna com Java, SQL, PL/SQL, Oracle, PostgreSQL e BPM/BPMN',
       ],
-      stack: ['Java', 'SQL', 'PL/SQL', 'Oracle', 'PostgreSQL', 'Vitruvio', 'BPM/BPMN'],
+      stack: ['JavaScript', 'UI/UX', 'Vitruvio', 'SQL', 'PL/SQL', 'BPM/BPMN'],
       logo: asset('davinti-logo.jpg'),
       achievements: [
-        { metric: 'Sistemas', value: 'Enterprise' },
-        { metric: 'Database', value: 'Oracle/PostgreSQL' },
+        { metric: 'Atuação', value: 'Front-End' },
+        { metric: 'Contexto', value: 'Enterprise' },
         { metric: 'Framework', value: 'Vitruvio' },
       ],
     },
@@ -131,7 +118,7 @@ export const content = {
       company: 'Freelance Developer',
       role: 'Full Stack Developer',
       type: 'Autônomo',
-      period: '2025 - Atual',
+      period: 'Abr 2025 - Atual',
       startDate: '2025',
       location: 'Remoto',
       summary:
@@ -239,9 +226,7 @@ export const content = {
       tags: ['React', 'Node.js', 'MongoDB', 'Express', 'JWT', 'Prisma'],
       image: asset('devburger-interface.png'),
       featured: true,
-      links: {
-        github: 'https://github.com/devkassio/DevBurger',
-      },
+      links: null,
     },
     {
       title: 'DevMovies',
@@ -252,9 +237,7 @@ export const content = {
       tags: ['JavaScript', 'HTML5', 'CSS3', 'TMDb API', 'LocalStorage'],
       image: asset('dev-movies.png'),
       featured: true,
-      links: {
-        github: 'https://github.com/devkassio/dev-movies',
-      },
+      links: null,
     },
     {
       title: 'FP Carros Selection',
@@ -264,10 +247,7 @@ export const content = {
       category: 'Frontend',
       tags: ['JavaScript', 'DOM API', 'CSS3', 'UX'],
       image: asset('FP-SELLECTION.png'),
-      links: {
-        github: 'https://github.com/devkassio/FP-SELLECTION',
-        demo: 'https://devkassio.github.io/FP-SELLECTION/',
-      },
+      links: null,
     },
     {
       title: 'Portfolio Kássio',
@@ -279,7 +259,6 @@ export const content = {
       image: asset('portfolio-kassio.jpg'),
       featured: true,
       links: {
-        github: 'https://github.com/devkassio/portfolio-kassio',
         demo: 'https://kassiobarros.com',
       },
     },
@@ -291,10 +270,7 @@ export const content = {
       category: 'Design',
       tags: ['HTML5', 'CSS3', 'JavaScript', 'UI/UX'],
       image: asset('barbearia.png'),
-      links: {
-        github: 'https://github.com/devkassio/barbearia',
-        demo: 'https://devkassio.github.io/barbearia/',
-      },
+      links: null,
     },
     {
       title: 'DevStore',
@@ -304,9 +280,7 @@ export const content = {
       category: 'Frontend',
       tags: ['HTML5', 'CSS3', 'JavaScript', 'Responsive'],
       image: asset('DevStore.png'),
-      links: {
-        github: 'https://github.com/devkassio/DevStore',
-      },
+      links: null,
     },
   ],
   certificates: [
@@ -407,7 +381,7 @@ export const content = {
     email: 'kassioxis@icloud.com',
     phone: '+55 16 99216-2921',
     linkedin: 'https://linkedin.com/in/kassiobarros',
-    github: 'https://github.com/devkassio',
+    github: 'https://github.com/kassiobarrosdev',
     resume: asset('CV - Kássio Barros - Full Stack.pdf'),
     location: 'Ribeirão Preto, SP',
   },

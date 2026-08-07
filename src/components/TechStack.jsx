@@ -154,15 +154,21 @@ const technologies = [
 export default function TechStack({ snapshot }) {
   const { t } = useLanguage();
   const profile = snapshot?.profile;
-  const publicRepos = profile?.publicRepos ?? 58;
-  const followers = profile?.followers ?? 9;
+
+  // O bloco diz "dados atualizados diretamente do GitHub". Só aparece quando há
+  // repositório público de verdade: conta vazia exibiria uma fileira de zeros, e
+  // antes havia fallbacks fixos (58 repos, 9 seguidores, 659 contribuições) que
+  // apareciam como se fossem números vivos.
+  const hasGithub = !!profile?.login && (profile?.publicRepos ?? 0) > 0;
+  const publicRepos = profile?.publicRepos ?? 0;
+  const followers = profile?.followers ?? 0;
   const totalStars = snapshot?.totalStars ?? 0;
-  const projectCount = snapshot?.projectCount ?? 15;
+  const projectCount = snapshot?.projectCount ?? 0;
 
   const githubStats = useGithubStats({
-    username: profile?.login || 'devkassio',
-    fallback: 659,
-    enabled: !!profile?.login,
+    username: profile?.login,
+    fallback: 0,
+    enabled: hasGithub,
   });
 
   const yearsOfExperience = useMemo(() => {
@@ -211,62 +217,64 @@ export default function TechStack({ snapshot }) {
           })}
         </div>
 
-        <div className="tech-stats-section" data-reveal>
-          <div className="tech-stats-header">
-            <h3 className="tech-stats-title">{t('Números em tempo real')}</h3>
-            <p className="tech-stats-description">
-              <PiCircleFill className="live-pulse-dot" aria-hidden="true" />
-              {t('Dados atualizados diretamente do GitHub')}
-            </p>
-          </div>
+        {hasGithub ? (
+          <div className="tech-stats-section" data-reveal>
+            <div className="tech-stats-header">
+              <h3 className="tech-stats-title">{t('Números em tempo real')}</h3>
+              <p className="tech-stats-description">
+                <PiCircleFill className="live-pulse-dot" aria-hidden="true" />
+                {t('Dados atualizados diretamente do GitHub')}
+              </p>
+            </div>
 
-          <div className="tech-stats">
-            <div className="tech-stat">
-              <div className="tech-stat-icon tech-stat-icon--repos">
-                <PiGithubLogoBold aria-hidden="true" />
+            <div className="tech-stats">
+              <div className="tech-stat">
+                <div className="tech-stat-icon tech-stat-icon--repos">
+                  <PiGithubLogoBold aria-hidden="true" />
+                </div>
+                <CountUp end={publicRepos} suffix="+" />
+                <span className="tech-stat-label">{t('Repositórios')}</span>
               </div>
-              <CountUp end={publicRepos} suffix="+" />
-              <span className="tech-stat-label">{t('Repositórios')}</span>
-            </div>
-            <div className="tech-stat">
-              <div className="tech-stat-icon tech-stat-icon--contrib">
-                <PiGitBranchBold aria-hidden="true" />
+              <div className="tech-stat">
+                <div className="tech-stat-icon tech-stat-icon--contrib">
+                  <PiGitBranchBold aria-hidden="true" />
+                </div>
+                <CountUp end={githubStats.total} suffix="+" />
+                <span className="tech-stat-label">{t('Contribuições')}</span>
               </div>
-              <CountUp end={githubStats.total} suffix="+" />
-              <span className="tech-stat-label">{t('Contribuições')}</span>
-            </div>
-            <div className="tech-stat">
-              <div className="tech-stat-icon tech-stat-icon--stars">
-                <PiStarBold aria-hidden="true" />
+              <div className="tech-stat">
+                <div className="tech-stat-icon tech-stat-icon--stars">
+                  <PiStarBold aria-hidden="true" />
+                </div>
+                <CountUp end={totalStars} suffix="" />
+                <span className="tech-stat-label">{t('Stars totais')}</span>
               </div>
-              <CountUp end={totalStars} suffix="" />
-              <span className="tech-stat-label">{t('Stars totais')}</span>
-            </div>
-            <div className="tech-stat">
-              <div className="tech-stat-icon tech-stat-icon--projects">
-                <PiBriefcaseBold aria-hidden="true" />
+              <div className="tech-stat">
+                <div className="tech-stat-icon tech-stat-icon--projects">
+                  <PiBriefcaseBold aria-hidden="true" />
+                </div>
+                <CountUp end={projectCount} suffix="+" />
+                <span className="tech-stat-label">{t('Projetos')}</span>
               </div>
-              <CountUp end={projectCount} suffix="+" />
-              <span className="tech-stat-label">{t('Projetos')}</span>
-            </div>
-            <div className="tech-stat">
-              <div className="tech-stat-icon tech-stat-icon--followers">
-                <PiUsersBold aria-hidden="true" />
+              <div className="tech-stat">
+                <div className="tech-stat-icon tech-stat-icon--followers">
+                  <PiUsersBold aria-hidden="true" />
+                </div>
+                <CountUp end={followers} suffix="" />
+                <span className="tech-stat-label">{t('Seguidores')}</span>
               </div>
-              <CountUp end={followers} suffix="" />
-              <span className="tech-stat-label">{t('Seguidores')}</span>
-            </div>
-            <div className="tech-stat">
-              <div className="tech-stat-icon tech-stat-icon--years">
-                <PiCalendarBold aria-hidden="true" />
+              <div className="tech-stat">
+                <div className="tech-stat-icon tech-stat-icon--years">
+                  <PiCalendarBold aria-hidden="true" />
+                </div>
+                <CountUp end={yearsOfExperience} suffix="+" />
+                <span className="tech-stat-label">
+                  {yearsOfExperience === 1 ? t('Ano de código') : t('Anos de código')}
+                </span>
               </div>
-              <CountUp end={yearsOfExperience} suffix="+" />
-              <span className="tech-stat-label">
-                {yearsOfExperience === 1 ? t('Ano de código') : t('Anos de código')}
-              </span>
             </div>
           </div>
-        </div>
+        ) : null}
       </div>
     </section>
   );

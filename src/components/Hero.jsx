@@ -116,15 +116,17 @@ export default function Hero({ hero, contact, reduceMotion = false }) {
           </div>
 
           <div className="hero-social">
-            <a
-              href={contact?.github || 'https://github.com/devkassio'}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hero-social-link"
-              aria-label="GitHub"
-            >
-              <SiGithub aria-hidden="true" />
-            </a>
+            {contact?.github ? (
+              <a
+                href={contact.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hero-social-link"
+                aria-label="GitHub"
+              >
+                <SiGithub aria-hidden="true" />
+              </a>
+            ) : null}
             <a
               href={contact?.linkedin || 'https://linkedin.com/in/kassiobarros'}
               target="_blank"

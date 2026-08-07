@@ -287,7 +287,7 @@ function StatusCard({ github, lastfm }) {
 
 /* ── LIVE SECTION ──────────────────────────────────────── */
 
-function LiveSection({ githubActivity }) {
+function LiveSection({ githubActivity, hasGithub = true }) {
   const { t } = useLanguage();
   const lastfm = useLastFm({
     apiKey: import.meta.env.VITE_LASTFM_API_KEY || '',
@@ -304,7 +304,7 @@ function LiveSection({ githubActivity }) {
         />
         <div className="live-grid">
           <LastFmCard lastfm={lastfm} />
-          <GithubActivityCard github={githubActivity} />
+          {hasGithub ? <GithubActivityCard github={githubActivity} /> : null}
           <StatusCard github={githubActivity} lastfm={lastfm} />
         </div>
       </div>

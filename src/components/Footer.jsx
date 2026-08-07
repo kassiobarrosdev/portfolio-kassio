@@ -50,15 +50,17 @@ export default function Footer({ contact }) {
             >
               <SiLinkedin aria-hidden="true" />
             </a>
-            <a
-              href={contact?.github || 'https://github.com/devkassio'}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub"
-              className="footer-social-link footer-social-link--github"
-            >
-              <SiGithub aria-hidden="true" />
-            </a>
+            {contact?.github ? (
+              <a
+                href={contact.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+                className="footer-social-link footer-social-link--github"
+              >
+                <SiGithub aria-hidden="true" />
+              </a>
+            ) : null}
             <a
               href={`mailto:${contact?.email || 'contato@kassiobarros.com'}`}
               aria-label="Email"

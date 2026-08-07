@@ -162,9 +162,11 @@ export default function Header({ nav, contact }) {
             <a href={contact.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
               <SiLinkedin aria-hidden="true" />
             </a>
-            <a href={contact.github} target="_blank" rel="noreferrer" aria-label="GitHub">
-              <SiGithub aria-hidden="true" />
-            </a>
+            {contact.github ? (
+              <a href={contact.github} target="_blank" rel="noreferrer" aria-label="GitHub">
+                <SiGithub aria-hidden="true" />
+              </a>
+            ) : null}
           </div>
           <LanguageToggle />
           <button

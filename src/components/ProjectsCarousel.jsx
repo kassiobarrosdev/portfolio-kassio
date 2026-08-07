@@ -39,9 +39,8 @@ export default function ProjectsCarousel({ projects, githubUrl, reduceMotion = f
     autoplayPlugin ? [autoplayPlugin] : []
   );
 
-  const repositoriesUrl = githubUrl
-    ? `${githubUrl.replace(/\/$/, '')}?tab=repositories`
-    : 'https://github.com/devkassio?tab=repositories';
+  // Sem `githubUrl` configurado o botão de repositórios simplesmente não aparece.
+  const repositoriesUrl = githubUrl ? `${githubUrl.replace(/\/$/, '')}?tab=repositories` : null;
 
   return (
     <section id="projetos" className="section section--contrast projects-section" data-reveal>
@@ -109,18 +108,22 @@ export default function ProjectsCarousel({ projects, githubUrl, reduceMotion = f
                           );
                         })}
                       </div>
-                      <div className="project-links">
-                        <a href={project.links.github} target="_blank" rel="noreferrer">
-                          <SiGithub aria-hidden="true" />
-                          GitHub
-                        </a>
-                        {project.links.demo ? (
-                          <a href={project.links.demo} target="_blank" rel="noreferrer">
-                            <PiArrowSquareOutBold aria-hidden="true" />
-                            Demo
-                          </a>
-                        ) : null}
-                      </div>
+                      {project.links?.github || project.links?.demo ? (
+                        <div className="project-links">
+                          {project.links.github ? (
+                            <a href={project.links.github} target="_blank" rel="noreferrer">
+                              <SiGithub aria-hidden="true" />
+                              GitHub
+                            </a>
+                          ) : null}
+                          {project.links.demo ? (
+                            <a href={project.links.demo} target="_blank" rel="noreferrer">
+                              <PiArrowSquareOutBold aria-hidden="true" />
+                              Demo
+                            </a>
+                          ) : null}
+                        </div>
+                      ) : null}
                     </div>
                   </div>
                 </article>
@@ -146,15 +149,17 @@ export default function ProjectsCarousel({ projects, githubUrl, reduceMotion = f
               </button>
             </div>
 
-            <a
-              className="btn btn--outline btn--sm carousel-controls-link"
-              href={repositoriesUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <SiGithub aria-hidden="true" />
-              {t('Repositórios')}
-            </a>
+            {repositoriesUrl ? (
+              <a
+                className="btn btn--outline btn--sm carousel-controls-link"
+                href={repositoriesUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <SiGithub aria-hidden="true" />
+                {t('Repositórios')}
+              </a>
+            ) : null}
           </div>
         </section>
       </div>

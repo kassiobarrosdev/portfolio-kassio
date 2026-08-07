@@ -59,6 +59,8 @@ export default function useGithubActivity({ username, enabled = true }) {
     fetcher: fetcher,
     interval: 30000,
     staleAfter: 120000,
-    enabled: enabled,
+    // Sem username não há o que buscar. Sem esta guarda o hook chamava
+    // `api.github.com/users/null/events` a cada 30s e o card ficava em erro.
+    enabled: enabled && !!username,
   });
 }

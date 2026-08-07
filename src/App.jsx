@@ -69,6 +69,12 @@ export default function App() {
     enabled: !isLowPower,
   });
 
+  // A conta existe mas pode estar sem repositório público. Enquanto estiver
+  // vazia, o que depende de dado do GitHub fica escondido — card de atividade
+  // (ficaria em skeleton eterno) e o botão de repositórios (levaria a uma lista
+  // vazia). Liga sozinho no primeiro repositório publicado.
+  const temReposPublicos = (githubSnapshot?.profile?.publicRepos ?? 0) > 0;
+
   return (
     <LanguageProvider translations={translations}>
       <MotionConfig reducedMotion={shouldReduceMotion ? 'always' : 'never'}>
@@ -89,7 +95,7 @@ export default function App() {
           <Skills skills={content.skills} reduceMotion={shouldReduceMotion} />
           <ProjectsCarousel
             projects={content.projects}
-            githubUrl={content.contact.github}
+            githubUrl={temReposPublicos ? content.contact.github : null}
             reduceMotion={shouldReduceMotion}
           />
           <CertificatesCarousel
@@ -97,7 +103,7 @@ export default function App() {
             reduceMotion={shouldReduceMotion}
           />
           <Suspense fallback={null}>
-            <LiveSection githubActivity={githubActivity} />
+            <LiveSection githubActivity={githubActivity} hasGithub={temReposPublicos} />
           </Suspense>
           <Contact contact={content.contact} />
         </main>

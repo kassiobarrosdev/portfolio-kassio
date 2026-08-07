@@ -32,6 +32,11 @@ jobs:
 
       - name: Build
         run: npm run build
+        env:
+          # Sem estes secrets o card do Last.fm mostra "Scrobbling não configurado".
+          # Cadastre em: Settings > Secrets and variables > Actions
+          VITE_LASTFM_API_KEY: ${{ secrets.VITE_LASTFM_API_KEY }}
+          VITE_LASTFM_USER: ${{ secrets.VITE_LASTFM_USER }}
 
       - name: Setup Pages
         uses: actions/configure-pages@v4

@@ -63,7 +63,7 @@ const translations = {
   /* ── About journey ────────────────────────── */
   '2025 / abril': '2025 / April',
   '2025 / maio': '2025 / May',
-  '2025 / dezembro - Atual': '2025 / December - Current',
+  '2025 / dezembro - 2026 / abril': '2025 / December - 2026 / April',
   Agora: 'Now',
   DevClub: 'DevClub',
   Freelancer: 'Freelancer',
@@ -72,7 +72,6 @@ const translations = {
   'Formação intensiva em desenvolvimento web full stack':
     'Intensive training in full stack web development',
   'Projetos próprios e para clientes': 'Personal and client projects',
-  'Início na davinTI Soluções em Tecnologia': 'Joined davinTI Soluções em Tecnologia',
   'Desenvolvendo aplicações completas com React, Node.js e APIs':
     'Building complete applications with React, Node.js and APIs',
 
@@ -109,28 +108,30 @@ const translations = {
 
   /* ── Experience — davinTI ─────────────────── */
   'davinTI Soluções em Tecnologia': 'davinTI Soluções em Tecnologia',
-  'Atuação no desenvolvimento e manutenção de sistemas enterprise complexos em ambiente corporativo de alto nível, trabalhando com tecnologias de grande porte e frameworks proprietários.':
-    'Development and maintenance of complex enterprise systems in a high-level corporate environment, working with large-scale technologies and proprietary frameworks.',
-  'Desenvolvimento e manutenção de sistemas enterprise com Java e SQL':
-    'Development and maintenance of enterprise systems with Java and SQL',
-  'Trabalho com bancos Oracle e PostgreSQL em aplicações de grande escala':
-    'Working with Oracle and PostgreSQL databases in large-scale applications',
-  'Implementação de rotinas e processos BPM/BPMN':
-    'Implementation of BPM/BPMN routines and processes',
-  'Desenvolvimento com framework proprietário Vitruvio':
-    'Development with proprietary framework Vitruvio',
-  'Criação de queries complexas em PL/SQL para regras de negócio':
-    'Creation of complex PL/SQL queries for business rules',
+  'Dez 2025 - Abr 2026': 'Dec 2025 - Apr 2026',
+  'Desenvolvimento front-end de sistemas corporativos construídos sobre o framework proprietário Vitruvio, conectando as regras de negócio do cliente às interfaces usadas no dia a dia.':
+    'Front-end development of corporate systems built on the proprietary Vitruvio framework, connecting the client business rules to the interfaces used every day.',
+  'Desenvolvimento e atualização de rotinas front-end e integração com serviços back-end':
+    'Development and maintenance of front-end routines and integration with back-end services',
+  'Interfaces responsivas seguindo padrões de UI/UX e diretrizes técnicas internas':
+    'Responsive interfaces following UI/UX standards and internal technical guidelines',
+  'Análise, testes funcionais e correção de bugs para garantir estabilidade':
+    'Analysis, functional testing and bug fixing to ensure stability',
+  'Documentação detalhada das entregas para sustentação e evolução futura':
+    'Detailed documentation of deliverables for support and future evolution',
   'Colaboração em equipe ágil com foco em entregas contínuas':
     'Agile team collaboration focused on continuous delivery',
-  Sistemas: 'Systems',
+  'Trilha técnica interna com Java, SQL, PL/SQL, Oracle, PostgreSQL e BPM/BPMN':
+    'Internal technical track covering Java, SQL, PL/SQL, Oracle, PostgreSQL and BPM/BPMN',
+  Atuação: 'Role',
+  'Front-End': 'Front-End',
+  Contexto: 'Context',
   Enterprise: 'Enterprise',
-  Database: 'Database',
   Framework: 'Framework',
 
   /* ── Experience — Freelance ───────────────── */
   'Freelance Developer': 'Freelance Developer',
-  '2025 - Atual': '2025 - Current',
+  'Abr 2025 - Atual': 'Apr 2025 - Current',
   'Desenvolvimento de aplicações web modernas e responsivas para clientes diversos, com foco em performance, UX e código escalável.':
     'Development of modern, responsive web applications for diverse clients, focused on performance, UX and scalable code.',
   'Criação de aplicações Full Stack com React, Node.js e MongoDB':
@@ -286,8 +287,8 @@ const translations = {
     'I built my foundation in HTML, CSS and JavaScript at DevClub, where I discovered the power of transforming logic, design and intention into real applications, developing a high-performance mindset and continuous learning.',
   'Venho ampliando minhas competências no ecossistema moderno: React, TypeScript, Next.js, Node.js, Express, MongoDB e padrões de arquitetura que tornam o código limpo, organizado e escalável.':
     'I have been expanding my skills in the modern ecosystem: React, TypeScript, Next.js, Node.js, Express, MongoDB and architecture patterns that make code clean, organized and scalable.',
-  'Atualmente, atuo como Front-End Developer na davinTI Soluções em Tecnologia, imerso em um ambiente corporativo de alto nível que acelera minha curva de aprendizado com tecnologias enterprise.':
-    'Currently, I work as a Front-End Developer at davinTI Soluções em Tecnologia, immersed in a high-level corporate environment that accelerates my learning curve with enterprise technologies.',
+  'Atuei como Front-End Developer na davinTI Soluções em Tecnologia, em ambiente corporativo de alto nível, construindo interfaces sobre o framework proprietário Vitruvio e convivendo de perto com uma stack enterprise. Hoje sigo desenvolvendo como freelancer.':
+    'I worked as a Front-End Developer at davinTI Soluções em Tecnologia, in a high-level corporate environment, building interfaces on top of the proprietary Vitruvio framework and working closely with an enterprise stack. Today I continue developing as a freelancer.',
   'Kássio Barros em retrato profissional': 'Kássio Barros professional portrait',
   'Kássio Barros em foto de perfil': 'Kássio Barros profile photo',
   'Repos públicos': 'Public repos',
