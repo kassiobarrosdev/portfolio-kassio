@@ -218,6 +218,18 @@ export const content = {
   },
   projects: [
     {
+      title: 'Code Barber',
+      description:
+        'Agenda online para barbearias. Simule uma reserva pelo celular, troque de profissional e veja como um atendimento atualiza o caixa da equipe.',
+      year: '2026',
+      category: 'Full Stack',
+      tags: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma'],
+      image: asset('code-barber.png'),
+      links: {
+        demo: 'https://code-barber-loja.up.railway.app/code-barber?utm_source=portfolio&utm_medium=referral',
+      },
+    },
+    {
       title: 'DevBurger',
       description:
         'Sistema full-stack de gerenciamento de pedidos com painel administrativo completo, autenticação JWT, carrinho de compras e integração de pagamentos. Arquitetura REST API escalável.',

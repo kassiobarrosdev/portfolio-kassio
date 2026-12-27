@@ -182,6 +182,8 @@ const translations = {
     'Dynamic selection system with color, image and background switching using vanilla JavaScript. Advanced DOM manipulation demo.',
   'Este portfólio, construído com React e Vite: foco absoluto em performance, design system consistente e código limpo.':
     'This portfolio, built with React and Vite: absolute focus on performance, consistent design system and clean code.',
+  'Agenda online para barbearias. Simule uma reserva pelo celular, troque de profissional e veja como um atendimento atualiza o caixa da equipe.':
+    'Online booking for barbershops. Try booking on your phone, switch barbers and see the team’s sales update after a service.',
   'Website futurista com identidade visual marcante, animações suaves e navegação fluida. Foco em UI/UX premium.':
     'Futuristic website with striking visual identity, smooth animations and fluid navigation. Focus on premium UI/UX.',
   'E-commerce moderno com foco em UI/UX, responsividade impecável e arquitetura de componentes.':
